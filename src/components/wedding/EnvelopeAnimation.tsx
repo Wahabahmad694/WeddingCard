@@ -51,9 +51,7 @@ const EnvelopeAnimation = ({ isOpen, onOpen }: EnvelopeAnimationProps) => {
       audioRef.current.play().catch(() => {});
       setIsPlaying(true);
     }
-    setTimeout(() => {
-      onOpen();
-    }, 600);
+    setTimeout(onOpen, 1250);
   };
 
   const toggleAudio = (e: React.MouseEvent) => {
@@ -157,18 +155,27 @@ const EnvelopeAnimation = ({ isOpen, onOpen }: EnvelopeAnimationProps) => {
               {/* 3D Envelope Container */}
               <motion.div
                 className="relative w-full max-w-md sm:max-w-lg mx-auto"
-                style={{ perspective: 1400 }}
-                animate={sealCracked ? { scale: 1.02 } : { scale: 1 }}
-                transition={{ duration: 0.6 }}
+                style={{ perspective: 1400, transformStyle: "preserve-3d" }}
+                animate={
+                  sealCracked
+                    ? { scale: 1.02, y: -4 }
+                    : { y: [0, -7, 0], rotateZ: [0, 0.35, 0] }
+                }
+                transition={
+                  sealCracked
+                    ? { duration: 0.6 }
+                    : { duration: 6, repeat: Infinity, ease: "easeInOut" }
+                }
               >
                 {/* Envelope Base Cardboard */}
                 <div
-                  className="relative w-full rounded-xl shadow-2xl border gold-card-frame overflow-hidden"
+                  className="relative z-10 w-full rounded-xl shadow-2xl border gold-card-frame"
                   style={{
                     aspectRatio: "16 / 10",
                     background: "linear-gradient(135deg, hsl(40 40% 97%) 0%, hsl(36 32% 93%) 50%, hsl(32 28% 90%) 100%)",
                     borderColor: "hsl(40 50% 65%)",
                     boxShadow: "0 25px 70px -15px rgba(90, 60, 20, 0.3), 0 0 0 1px rgba(212, 175, 55, 0.3)",
+                    transformStyle: "preserve-3d",
                   }}
                 >
                   {/* Decorative corner flourishes */}
@@ -205,69 +212,17 @@ const EnvelopeAnimation = ({ isOpen, onOpen }: EnvelopeAnimationProps) => {
                   </motion.div>
 
                   {/* Center Content on the envelope face */}
-                  <div className="relative z-10 w-full h-full flex flex-col items-center justify-center p-6 text-center">
-                    {/* Wax Seal with W & Z */}
-                    <div className="relative mb-3 sm:mb-4">
-                      {/* Wax Seal Ribbon Tail */}
-                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-20 bg-gradient-to-b from-amber-700/60 to-amber-900/40 rotate-12 -z-10 rounded-sm" />
-                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-20 bg-gradient-to-b from-amber-700/60 to-amber-900/40 -rotate-12 -z-10 rounded-sm" />
-
-                      {/* Main Wax Seal Button */}
-                      <motion.div
-                        className="wax-seal w-20 h-20 sm:w-24 sm:h-24 rounded-full flex flex-col items-center justify-center cursor-pointer relative"
-                        animate={sealCracked ? { scale: 1.3, opacity: 0 } : { scale: [1, 1.03, 1] }}
-                        transition={
-                          sealCracked
-                            ? { duration: 0.4 }
-                            : { repeat: Infinity, duration: 2.5, ease: "easeInOut" }
-                        }
-                        whileHover={{ scale: 1.08 }}
-                      >
-                        {/* Embossed concentric gold ring */}
-                        <div className="absolute inset-1.5 rounded-full border border-amber-300/40 pointer-events-none" />
-                        <div className="absolute inset-2.5 rounded-full border border-dashed border-amber-300/30 pointer-events-none" />
-
-                        {/* Monogram initials */}
-                        <span className="font-serif text-amber-100 text-lg sm:text-2xl font-bold tracking-widest drop-shadow-md">
-                          W ♡ Z
-                        </span>
-                        <span className="font-cinzel text-[9px] uppercase tracking-widest text-amber-200/90 font-medium">
-                          Royal Seal
-                        </span>
-                      </motion.div>
-
-                      {/* Sparkle explosion on click */}
-                      {sealCracked && (
-                        <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                          {burstParticles.map((p) => {
-                            const rad = (p.angle * Math.PI) / 180;
-                            const targetX = Math.cos(rad) * p.distance;
-                            const targetY = Math.sin(rad) * p.distance;
-                            return (
-                              <motion.div
-                                key={p.id}
-                                className="absolute rounded-full bg-amber-300"
-                                style={{ width: p.size, height: p.size }}
-                                initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
-                                animate={{ x: targetX, y: targetY, opacity: 0, scale: 0 }}
-                                transition={{ duration: 0.6, ease: "easeOut" }}
-                              />
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
-
+                  <div className="relative z-10 w-full h-full flex flex-col items-center justify-end p-4 pb-3 sm:p-5 sm:pb-5 text-center">
                     {/* Invitation Text Box */}
                     <motion.div
-                      className="px-4 py-3 rounded-xl bg-white/60 backdrop-blur-sm border border-amber-500/20 shadow-sm max-w-sm"
+                      className="px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white/70 backdrop-blur-sm border border-amber-500/25 shadow-sm max-w-sm"
                       animate={sealCracked ? { opacity: 0, y: 15 } : { opacity: 1, y: 0 }}
                       transition={{ duration: 0.4 }}
                     >
                       <p className="font-cinzel text-[10px] sm:text-xs tracking-[0.25em] uppercase text-amber-900/70 font-semibold mb-1">
                         Royal Wedding Invitation
                       </p>
-                      <h1 className="font-serif text-2xl sm:text-3xl font-bold gold-foil leading-tight">
+                      <h1 className="font-serif text-xl sm:text-2xl font-bold gold-foil leading-tight">
                         Wahab & Zarbab
                       </h1>
                       <div className="flex items-center justify-center gap-2 my-1">
@@ -281,6 +236,71 @@ const EnvelopeAnimation = ({ isOpen, onOpen }: EnvelopeAnimationProps) => {
                     </motion.div>
                   </div>
                 </div>
+
+                {sealCracked && (
+                  <motion.div
+                    aria-hidden="true"
+                    className="absolute left-1/2 top-[102px] sm:top-[148px] z-20 h-16 w-16 sm:h-20 sm:w-20 rounded-full border border-amber-300/80 pointer-events-none"
+                    style={{ x: "-50%", y: "-50%" }}
+                    initial={{ scale: 0.8, opacity: 0.9 }}
+                    animate={{ scale: 2.4, opacity: 0 }}
+                    transition={{ duration: 0.75, ease: "easeOut" }}
+                  />
+                )}
+
+                {/* Wax seal sits on the flap hinge and opens the invitation */}
+                <motion.button
+                  type="button"
+                  aria-label="Open wedding invitation"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    handleEnvelopeOpen();
+                  }}
+                  className="wax-seal absolute left-1/2 top-[70px] sm:top-[108px] z-30 flex h-16 w-16 flex-col items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 sm:h-20 sm:w-20"
+                  style={{ x: "-50%" }}
+                  animate={
+                    sealCracked
+                      ? { scale: [1, 1.12, 0.3], rotate: [0, -8, 14], opacity: [1, 1, 0] }
+                      : { scale: [1, 1.04, 1], rotate: [0, 1, 0] }
+                  }
+                  transition={
+                    sealCracked
+                      ? { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
+                      : { repeat: Infinity, duration: 2.5, ease: "easeInOut" }
+                  }
+                  whileHover={{ scale: 1.08, rotate: 4 }}
+                  whileTap={{ scale: 0.92, rotate: -8 }}
+                >
+                  <span className="absolute inset-1.5 rounded-full border border-amber-300/40" />
+                  <span className="absolute inset-2.5 rounded-full border border-dashed border-amber-300/30" />
+                  <span className="font-serif text-amber-100 text-lg font-bold tracking-widest drop-shadow-md">
+                    W ♡ Z
+                  </span>
+                  <span className="font-cinzel text-[8px] uppercase tracking-widest text-amber-200/90 font-medium">
+                    Royal Seal
+                  </span>
+                </motion.button>
+
+                {/* Sparkle burst when the wax seal is pressed */}
+                {sealCracked && (
+                  <div className="absolute left-1/2 top-[102px] sm:top-[148px] z-40 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center pointer-events-none">
+                    {burstParticles.map((p) => {
+                      const rad = (p.angle * Math.PI) / 180;
+                      const targetX = Math.cos(rad) * p.distance;
+                      const targetY = Math.sin(rad) * p.distance;
+                      return (
+                        <motion.div
+                          key={p.id}
+                          className="absolute rounded-full bg-amber-300"
+                          style={{ width: p.size, height: p.size }}
+                          initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
+                          animate={{ x: targetX, y: targetY, opacity: 0, scale: 0 }}
+                          transition={{ duration: 0.6, ease: "easeOut" }}
+                        />
+                      );
+                    })}
+                  </div>
+                )}
 
                 {/* Rising Letter Card (revealed when flap opens) */}
                 {sealCracked && (

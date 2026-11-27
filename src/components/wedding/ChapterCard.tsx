@@ -75,7 +75,7 @@ const ChapterCard: FC<ChapterCardProps> = ({ event }) => {
   };
 
   return (
-    <div className="relative w-full min-h-[100svh] flex flex-col justify-between overflow-x-hidden">
+    <div className="relative w-full min-h-[100svh] flex flex-col justify-between overflow-clip">
       {/* 1. Full-bleed Animated Character Photo Background */}
       <motion.div
         className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none"
@@ -182,11 +182,11 @@ const ChapterCard: FC<ChapterCardProps> = ({ event }) => {
         </div>
 
         {/* Schedule & Venue Quick Info Card */}
-        <div className="rounded-2xl bg-black/55 backdrop-blur-md border border-amber-400/30 p-3 sm:p-4 shadow-2xl max-w-xl mx-auto space-y-2">
+        <div className="rounded-2xl bg-black/55 backdrop-blur-md border border-amber-400/30 p-3 sm:p-4 shadow-2xl max-w-2xl mx-auto space-y-2">
           {/* Schedule */}
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm font-sans text-amber-100">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm font-sans text-amber-100">
             {event.schedule.map((item, idx) => (
-              <div key={idx} className="flex items-center gap-1.5">
+              <div key={idx} className="flex items-center justify-center gap-1.5">
                 <Clock size={14} className="text-amber-400" />
                 <span className="text-stone-300">{item.label}:</span>
                 <span className="font-semibold text-amber-300">{item.time}</span>
@@ -195,9 +195,9 @@ const ChapterCard: FC<ChapterCardProps> = ({ event }) => {
           </div>
 
           {/* Venue Line */}
-          <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-sans text-stone-200 pt-1 border-t border-white/10">
-            <MapPin size={15} className="text-amber-400 flex-shrink-0" />
-            <span className="font-medium truncate max-w-sm sm:max-w-md">
+          <div className="flex items-start sm:items-center justify-center gap-2 text-xs sm:text-sm font-sans text-stone-200 pt-2 border-t border-white/10">
+            <MapPin size={15} className="text-amber-400 flex-shrink-0 mt-0.5 sm:mt-0" />
+            <span className="min-w-0 font-medium leading-relaxed">
               {event.venue}
             </span>
           </div>
@@ -209,7 +209,7 @@ const ChapterCard: FC<ChapterCardProps> = ({ event }) => {
             href={event.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-amber-500 hover:bg-amber-600 text-stone-950 font-sans text-xs font-bold shadow-lg transition-transform hover:scale-105 cursor-pointer"
+            className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-full bg-amber-500 hover:bg-amber-600 text-stone-950 font-sans text-xs font-bold shadow-lg transition-transform hover:scale-105 cursor-pointer"
           >
             <ExternalLink size={13} />
             <span>Google Maps</span>
@@ -218,7 +218,7 @@ const ChapterCard: FC<ChapterCardProps> = ({ event }) => {
           <button
             type="button"
             onClick={handleAddCalendar}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-black/60 hover:bg-black/80 text-white font-sans text-xs font-semibold border border-amber-300/50 shadow-md backdrop-blur-md transition-transform hover:scale-105 cursor-pointer"
+            className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-full bg-black/60 hover:bg-black/80 text-white font-sans text-xs font-semibold border border-amber-300/50 shadow-md backdrop-blur-md transition-transform hover:scale-105 cursor-pointer"
           >
             <CalendarIcon size={13} className="text-amber-400" />
             <span>Save Date</span>
@@ -227,7 +227,7 @@ const ChapterCard: FC<ChapterCardProps> = ({ event }) => {
           <button
             type="button"
             onClick={handleCopyVenue}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-black/60 hover:bg-black/80 text-white font-sans text-xs font-semibold border border-amber-300/50 shadow-md backdrop-blur-md transition-transform hover:scale-105 cursor-pointer"
+            className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-full bg-black/60 hover:bg-black/80 text-white font-sans text-xs font-semibold border border-amber-300/50 shadow-md backdrop-blur-md transition-transform hover:scale-105 cursor-pointer"
           >
             <Copy size={13} className="text-amber-400" />
             <span>Copy Venue</span>
@@ -236,7 +236,7 @@ const ChapterCard: FC<ChapterCardProps> = ({ event }) => {
           <button
             type="button"
             onClick={() => setShowFullCard(true)}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-sans text-xs font-bold shadow-lg transition-transform hover:scale-105 cursor-pointer border border-amber-300/40"
+            className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-sans text-xs font-bold shadow-lg transition-transform hover:scale-105 cursor-pointer border border-amber-300/40"
           >
             <FileText size={13} className="text-amber-200" />
             <span>View Full Invitation</span>
