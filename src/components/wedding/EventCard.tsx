@@ -9,6 +9,11 @@ interface EventCardProps {
 }
 
 const themeStyles: Record<WeddingEvent["theme"], { accent: string; bg: string; pattern: string }> = {
+  dholki: {
+    accent: "hsl(40 75% 48%)",
+    bg: "hsl(40 85% 55% / 0.18)",
+    pattern: "pattern-floral",
+  },
   mehndi: {
     accent: "hsl(var(--mehndi))",
     bg: "hsl(var(--mehndi-light) / 0.1)",

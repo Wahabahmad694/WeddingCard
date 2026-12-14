@@ -16,6 +16,7 @@ import { WeddingEvent, COUPLE, CONTACTS } from "@/data/weddingData";
 import sceneMehndi from "@/assets/scene-mehndi.webp";
 import sceneBarat from "@/assets/scene-barat.webp";
 import sceneWalima from "@/assets/scene-walima.webp";
+import DholkiBackground from "./DholkiBackground";
 import { toast } from "sonner";
 
 const sceneImages: Record<string, string> = {
@@ -77,19 +78,23 @@ const ChapterCard: FC<ChapterCardProps> = ({ event }) => {
   return (
     <div className="relative w-full min-h-[100svh] flex flex-col justify-between overflow-clip">
       {/* 1. Full-bleed Animated Character Photo Background */}
-      <motion.div
-        className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none"
-        animate={{ scale: [1, 1.05, 1] }}
-        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <img
-          src={sceneImages[event.theme]}
-          alt={`${event.title} Ceremony`}
-          loading="lazy"
-          decoding="async"
-          className="w-full h-full object-cover object-top sm:object-center"
-        />
-      </motion.div>
+      {event.id === "dholki" ? (
+        <DholkiBackground />
+      ) : (
+        <motion.div
+          className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none"
+          animate={{ scale: [1, 1.05, 1] }}
+          transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <img
+            src={sceneImages[event.theme]}
+            alt={`${event.title} Ceremony`}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-top sm:object-center"
+          />
+        </motion.div>
+      )}
 
       {/* 2. Cinematic Vignette Gradient Overlays */}
       {/* Top subtle vignette for header bar readability */}
@@ -173,7 +178,9 @@ const ChapterCard: FC<ChapterCardProps> = ({ event }) => {
           </h2>
 
           <p className="font-serif italic text-sm sm:text-lg text-amber-100/90 drop-shadow mt-1">
-            {event.id === "mehndi" ? (
+            {event.id === "dholki" ? (
+              <span>A traditional Dholki celebration for <strong className="text-amber-300">{COUPLE.groom}</strong></span>
+            ) : event.id === "mehndi" ? (
               <span>Rasm-e-Hina of our beloved son <strong className="text-amber-300">{COUPLE.groom}</strong></span>
             ) : (
               <span>Celebrating <strong className="text-amber-300">{COUPLE.groom}</strong> with <strong className="text-amber-300">{COUPLE.bride}</strong></span>
@@ -291,6 +298,51 @@ const ChapterCard: FC<ChapterCardProps> = ({ event }) => {
                 </div>
 
                 {/* Event text details */}
+                {event.id === "dholki" && (
+                  <div className="space-y-2 text-xs sm:text-sm font-serif italic text-stone-800">
+                    <p className="text-xl sm:text-2xl font-bold text-stone-950 not-italic">
+                      Mr. & Mrs. Kabeer Ahmad
+                    </p>
+                    <p>cordially invite you to a traditional</p>
+                    <p className="text-2xl sm:text-3xl font-bold text-stone-950 not-italic">
+                      Dholki Celebration
+                    </p>
+                    <p>for their beloved son</p>
+                    <h2 className="text-3xl sm:text-4xl font-bold text-stone-950 not-italic">
+                      Wahab Ahmad
+                    </h2>
+
+                    <FloralDivider />
+
+                    <div className="space-y-1">
+                      <p className="font-bold text-stone-900 not-italic">Programme — In Sha Allah</p>
+                      <p className="font-semibold text-stone-950">Wednesday, 30th December 2026</p>
+                      <p>Dholki Ceremony — 3:00 PM</p>
+                    </div>
+
+                    <FloralDivider />
+
+                    <div className="space-y-1">
+                      <p className="font-bold text-stone-900 not-italic">Venue</p>
+                      <p>House #2, Block J, Sector II, DHA Rahbar Phase II, Lahore</p>
+                    </div>
+
+                    <FloralDivider />
+
+                    <div className="grid grid-cols-2 gap-2 text-left pt-1">
+                      <div>
+                        <p className="font-bold underline text-stone-900 not-italic">RSVP</p>
+                        <p className="text-xs">All Uncles, Aunts, Cousins, Friends and Their Families</p>
+                      </div>
+                      <div>
+                        <p className="font-bold underline text-stone-900 not-italic">Contact</p>
+                        <p className="text-xs">Waqas Ahmad — 0313-4046343</p>
+                        <p className="text-xs">Mozam Naseer — 0325-7630095</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 {event.id === "mehndi" && (
                   <div className="space-y-2 text-xs sm:text-sm font-serif italic text-stone-800">
                     <p>Please join us to celebrate the</p>

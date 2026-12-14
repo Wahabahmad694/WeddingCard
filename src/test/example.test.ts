@@ -8,9 +8,15 @@ describe("Wedding Data Integrity", () => {
     expect(COUPLE.hosts).toBe("Mr. & Mrs. Kabeer Ahmad");
   });
 
-  it("should contain 3 chronological events", () => {
-    expect(EVENTS).toHaveLength(3);
-    const [mehndi, barat, walima] = EVENTS;
+  it("should contain 4 chronological events", () => {
+    expect(EVENTS).toHaveLength(4);
+    const [dholki, mehndi, barat, walima] = EVENTS;
+
+    expect(dholki.id).toBe("dholki");
+    expect(dholki.day).toBe("Wednesday");
+    expect(dholki.date).toBe("30th December 2026");
+    expect(dholki.schedule[0].time).toBe("3:00 PM");
+    expect(dholki.venue).toContain("DHA Rahbar");
 
     expect(mehndi.id).toBe("mehndi");
     expect(mehndi.date).toBe("1st January 2027");

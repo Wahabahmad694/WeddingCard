@@ -186,6 +186,14 @@
     background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='15' fill='none' stroke='%23c4a265' stroke-width='0.4' opacity='0.12'/%3E%3Ccircle cx='40' cy='40' r='8' fill='none' stroke='%23c4a265' stroke-width='0.3' opacity='0.08'/%3E%3Cpath d='M40 25C45 30 45 35 40 40C35 35 35 30 40 25Z' fill='%23c4a265' opacity='0.05'/%3E%3Cpath d='M40 55C45 50 45 45 40 40C35 45 35 50 40 55Z' fill='%23c4a265' opacity='0.05'/%3E%3Cpath d='M25 40C30 45 35 45 40 40C35 35 30 35 25 40Z' fill='%23c4a265' opacity='0.05'/%3E%3Cpath d='M55 40C50 45 45 45 40 40C45 35 50 35 55 40Z' fill='%23c4a265' opacity='0.05'/%3E%3C/svg%3E");
   }
 
+  .dholki-floral-pattern {
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(255, 226, 126, 0.28) 0 3px, transparent 4px),
+      radial-gradient(circle at 50% 50%, transparent 0 12px, rgba(111, 53, 17, 0.22) 13px 15px, transparent 16px);
+    background-size: 46px 46px, 46px 46px;
+    background-position: 0 0, 23px 23px;
+  }
+
   .silk-texture {
     position: relative;
   }

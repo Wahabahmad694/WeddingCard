@@ -19,7 +19,7 @@ export interface WeddingEvent {
   googleMapsUrl: string;
   eagerlyAwaiting?: string[];
   rsvp?: string;
-  theme: "mehndi" | "barat" | "walima";
+  theme: "dholki" | "mehndi" | "barat" | "walima";
 }
 
 export interface ContactPerson {
@@ -58,6 +58,24 @@ export const CONTACTS: ContactPerson[] = [
 ];
 
 export const EVENTS: WeddingEvent[] = [
+  {
+    id: "dholki",
+    title: "Dholki",
+    ceremony: "Dholki Celebration",
+    subtitle: "Please join us for a traditional Dholki celebration for our beloved son",
+    day: "Wednesday",
+    date: "30th December 2026",
+    isoDate: "2026-12-30T15:00:00",
+    timeSummary: "3:00 PM Onwards",
+    schedule: [
+      { label: "Dholki Ceremony", time: "3:00 PM" },
+    ],
+    venue: "House #2, Block J, Sector II, DHA Rahbar Phase II, Lahore",
+    venueShort: "DHA Rahbar Phase II, Lahore",
+    googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=House+2+Block+J+Sector+II+DHA+Rahbar+Phase+II+Lahore",
+    rsvp: "All Uncles, Aunts, Cousins, Friends and Their Families",
+    theme: "dholki",
+  },
   {
     id: "mehndi",
     title: "Mehndi",
